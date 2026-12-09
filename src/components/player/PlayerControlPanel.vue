@@ -1,48 +1,48 @@
 <template>
   <Teleport to="body">
-    <div v-if="open" class="fixed inset-0 z-[100] flex items-center justify-center bg-[#120d09]/70 px-4 backdrop-blur-sm" @click.self="close">
+    <div v-if="open" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 px-4 backdrop-blur-md" @click.self="close">
       <div
-        class="w-full max-w-sm rounded-[2rem] border-4 border-white/75 bg-[#fff7e8] p-5 shadow-[0_12px_35px_rgba(60,37,24,0.25)]"
+        class="w-full max-w-sm rounded-panel border border-white/[0.10] bg-ui-surface/95 p-5 shadow-ui-card backdrop-blur-xl"
       >
         <div class="mb-4 flex items-center justify-between">
-          <h3 class="text-base font-black text-brown">播放控制</h3>
+          <h3 class="text-base font-extrabold text-ui-text">播放控制</h3>
           <button
             type="button"
-            class="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#c47d2c] bg-white text-sm font-black text-brown"
+            class="flex h-9 w-9 items-center justify-center rounded-full text-ui-muted transition hover:bg-white/[0.075] hover:text-ui-text"
             @click="close"
           >
-            ×
+            <AppIcon name="close" :size="19" />
           </button>
         </div>
 
         <div class="space-y-3">
           <button
             type="button"
-            class="flex w-full items-center justify-between rounded-2xl border-2 border-[#c47d2c] bg-white px-4 py-3 text-sm font-black text-brown shadow-paw-sm transition focus:outline-none"
+            class="ui-card flex w-full items-center justify-between px-4 py-3 text-sm font-semibold text-ui-text transition hover:border-ui-accent/30 hover:bg-white/[0.065]"
             @click="toggleWebFullscreen"
           >
             <span>网页全屏</span>
-            <span class="text-xs font-bold text-brown-soft">{{ webFullscreen ? '退出' : '进入' }}</span>
+            <span class="text-xs font-medium text-ui-muted">{{ webFullscreen ? '退出' : '进入' }}</span>
           </button>
 
           <button
             type="button"
-            class="flex w-full items-center justify-between rounded-2xl border-2 border-[#c47d2c] bg-white px-4 py-3 text-sm font-black text-brown shadow-paw-sm transition focus:outline-none"
+            class="ui-card flex w-full items-center justify-between px-4 py-3 text-sm font-semibold text-ui-text transition hover:border-ui-accent/30 hover:bg-white/[0.065]"
             @click="toggleSystemFullscreen"
           >
             <span>系统全屏</span>
-            <span class="text-xs font-bold text-brown-soft">{{ systemFullscreen ? '退出' : '进入' }}</span>
+            <span class="text-xs font-medium text-ui-muted">{{ systemFullscreen ? '退出' : '进入' }}</span>
           </button>
 
-          <div class="rounded-2xl border-2 border-[#c47d2c] bg-white px-4 py-3">
-            <p class="mb-2 text-sm font-black text-brown">倍速播放</p>
+          <div class="ui-card px-4 py-3">
+            <p class="mb-2 text-sm font-semibold text-ui-text">倍速播放</p>
             <div class="grid grid-cols-4 gap-2">
               <button
                 v-for="rate in playbackRates"
                 :key="rate"
                 type="button"
-                class="h-10 rounded-xl border-2 text-xs font-black transition focus:outline-none"
-                :class="currentRate === rate ? 'border-[#c47d2c] bg-honey text-brown' : 'border-white/80 bg-white/70 text-brown-soft'"
+                class="h-10 rounded-ui border text-xs font-semibold transition focus:outline-none"
+                :class="currentRate === rate ? 'border-ui-accent/[0.35] bg-ui-accent/[0.15] text-ui-text' : 'border-white/[0.10] bg-white/[0.035] text-ui-muted hover:text-ui-text'"
                 @click="setPlaybackRate(rate)"
               >
                 {{ rate }}x
@@ -57,6 +57,7 @@
 
 <script setup>
 import { ref, onBeforeUnmount, onMounted, watch } from 'vue'
+import AppIcon from '@/components/common/AppIcon.vue'
 import { PLAYBACK_RATES } from '@/services/playbackRate'
 
 const props = defineProps({

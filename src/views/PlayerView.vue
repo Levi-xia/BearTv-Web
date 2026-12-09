@@ -34,8 +34,10 @@
 
       <LoadingState v-else-if="detailLoading" class="aspect-video">正在校验播放线路...</LoadingState>
 
-      <div v-else class="bear-panel flex aspect-video flex-col items-center justify-center gap-3 p-8 text-center text-sm font-bold text-brown-soft">
-        <span class="text-3xl">🐾</span>
+      <div v-else class="bear-panel flex aspect-video flex-col items-center justify-center gap-3 p-8 text-center text-sm font-medium text-ui-muted">
+        <span class="flex h-12 w-12 items-center justify-center rounded-card bg-ui-accent/10 text-ui-accent">
+          <AppIcon name="film" :size="25" />
+        </span>
         <p>{{ detailError || '暂无可播放地址，请返回选择其他线路。' }}</p>
         <BearButton variant="soft" class="text-xs" @click="goHome">返回首页</BearButton>
       </div>
@@ -43,24 +45,24 @@
       <div class="bear-panel p-4 sm:p-5">
         <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 class="text-lg font-black text-brown">线路与选集</h3>
-            <p class="text-sm text-brown-soft">点击任意集数即可切换，页面会保存播放进度。</p>
+            <h3 class="text-lg font-extrabold text-ui-text">线路与选集</h3>
+            <p class="text-sm font-medium text-ui-muted">点击任意集数即可切换，页面会保存播放进度。</p>
           </div>
-          <div class="text-sm font-bold text-brown-soft">当前：{{ currentEpisodeLabel }}</div>
+          <div class="text-sm font-semibold text-ui-muted">当前：{{ currentEpisodeLabel }}</div>
         </div>
 
         <div class="space-y-4">
-          <div v-for="(line, lineIndex) in playLines" :key="lineIndex" class="rounded-3xl bg-white/70 p-4">
+          <div v-for="(line, lineIndex) in playLines" :key="lineIndex" class="ui-card p-4">
             <div class="mb-3 flex items-center justify-between gap-2">
-              <p class="text-sm font-black text-brown">第 {{ lineIndex + 1 }} 线路</p>
-              <span class="text-xs font-bold text-brown-soft">{{ line.length }} 集</span>
+              <p class="text-sm font-semibold text-ui-text">第 {{ lineIndex + 1 }} 线路</p>
+              <span class="text-xs font-medium text-ui-muted">{{ line.length }} 集</span>
             </div>
             <div class="flex flex-wrap gap-2">
               <button
                 v-for="(episode, episodeIndex) in line"
                 :key="episode.url + episodeIndex"
-                class="rounded-full border-2 px-3 py-1.5 text-xs font-black transition"
-                :class="lineIndex === currentLineIndex && episodeIndex === currentEpisodeIndex ? 'border-[#c47d2c] bg-honey text-brown shadow-[0_4px_0_#c47d2c]' : 'border-white/80 bg-white text-brown-soft'"
+                class="rounded-full border px-3 py-1.5 text-xs font-semibold transition"
+                :class="lineIndex === currentLineIndex && episodeIndex === currentEpisodeIndex ? 'border-ui-accent/[0.35] bg-ui-accent/[0.15] text-ui-text' : 'border-white/[0.10] bg-white/[0.035] text-ui-muted hover:text-ui-text'"
                 @click="selectEpisode(lineIndex, episodeIndex, episode.url)"
               >
                 {{ episode.title || `第${episodeIndex + 1}集` }}
@@ -72,22 +74,22 @@
     </div>
 
     <div class="space-y-5">
-      <div v-if="watchRoomEnabled" class="bear-panel border-2 border-[#c47d2c]/50 bg-[#fff7e8] p-4 sm:p-5">
+      <div v-if="watchRoomEnabled" class="bear-panel p-4 sm:p-5">
         <div class="mb-4 flex items-start justify-between gap-3">
           <div>
-            <p class="text-xs font-black uppercase tracking-[0.14em] text-brown-soft">Watch room</p>
-            <h3 class="text-lg font-black text-brown">一起观看</h3>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-ui-muted">WATCH ROOM</p>
+            <h3 class="text-lg font-extrabold text-ui-text">一起观看</h3>
           </div>
-          <span v-if="watchRoom.active" class="rounded-full px-3 py-1 text-xs font-black" :class="watchRoom.connected ? 'bg-[#dff5df] text-[#39733d]' : 'bg-[#fff0ee] text-[#b84f4f]'">
+          <span v-if="watchRoom.active" class="rounded-full px-3 py-1 text-xs font-bold" :class="watchRoom.connected ? 'bg-ui-success/10 text-ui-success' : 'bg-ui-danger/10 text-ui-danger'">
             {{ watchRoom.connected ? '已连接' : '重连中' }}
           </span>
         </div>
-        <p v-if="!watchRoom.active" class="text-sm font-bold leading-6 text-brown-soft">邀请朋友一起同步观看当前剧集。</p>
-        <div v-if="watchRoom.active" class="grid grid-cols-2 gap-2 text-xs font-bold text-brown-soft">
-          <span class="rounded-2xl bg-white/70 px-3 py-2">{{ watchRoom.isOwner ? '房主' : '成员' }}</span>
-          <span class="rounded-2xl bg-white/70 px-3 py-2">{{ watchRoom.state?.members.length || 0 }} 人</span>
-          <span class="rounded-2xl bg-white/70 px-3 py-2">进度差 {{ drift.toFixed(1) }} 秒</span>
-          <span class="rounded-2xl bg-white/70 px-3 py-2">延迟 {{ watchRoom.latency ?? '--' }} ms</span>
+        <p v-if="!watchRoom.active" class="text-sm font-medium leading-6 text-ui-muted">邀请朋友一起同步观看当前剧集。</p>
+        <div v-if="watchRoom.active" class="grid grid-cols-2 gap-2 text-xs font-medium text-ui-muted">
+          <span class="rounded-ui bg-white/[0.045] px-3 py-2">{{ watchRoom.isOwner ? '房主' : '成员' }}</span>
+          <span class="rounded-ui bg-white/[0.045] px-3 py-2">{{ watchRoom.state?.members.length || 0 }} 人</span>
+          <span class="rounded-ui bg-white/[0.045] px-3 py-2">进度差 {{ drift.toFixed(1) }} 秒</span>
+          <span class="rounded-ui bg-white/[0.045] px-3 py-2">延迟 {{ watchRoom.latency ?? '--' }} ms</span>
         </div>
         <div v-if="watchRoom.active" class="mt-4 grid grid-cols-2 gap-2">
           <BearButton v-if="roomInviteLink" variant="soft" class="w-full text-xs" @click="roomInviteOpen = true">邀请成员</BearButton>
@@ -105,12 +107,12 @@
         >
           {{ creatingRoom ? '创建中...' : '邀请一起观看' }}
         </BearButton>
-        <p v-if="watchRoom.error" class="mt-3 rounded-2xl bg-[#fff0ee] px-3 py-2 text-xs font-bold text-[#b84f4f]">{{ watchRoom.error }}</p>
+        <p v-if="watchRoom.error" class="mt-3 rounded-ui bg-ui-danger/10 px-3 py-2 text-xs font-semibold text-ui-danger">{{ watchRoom.error }}</p>
       </div>
 
       <div class="bear-panel p-4 sm:p-5">
         <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-lg font-black text-brown">当前视频信息</h3>
+          <h3 class="text-lg font-extrabold text-ui-text">当前视频信息</h3>
           <BearButton
             variant="soft"
             class="text-xs"
@@ -120,58 +122,58 @@
             切换资源
           </BearButton>
         </div>
-        <div class="space-y-2 text-sm leading-6 text-brown-soft">
-          <p><span class="font-black text-brown">来源：</span>{{ currentDetail?.sourceName || sourceName }}</p>
-          <p><span class="font-black text-brown">年份：</span>{{ currentDetail?.year || currentDetail?.vod_year || '未知' }}</p>
-          <p><span class="font-black text-brown">地区：</span>{{ currentDetail?.area || currentDetail?.vod_area || '未知' }}</p>
-          <p><span class="font-black text-brown">备注：</span>{{ currentDetail?.remarks || currentDetail?.vod_remarks || '无' }}</p>
+        <div class="space-y-2 text-sm leading-6 text-ui-muted">
+          <p><span class="font-semibold text-ui-text">来源：</span>{{ currentDetail?.sourceName || sourceName }}</p>
+          <p><span class="font-semibold text-ui-text">年份：</span>{{ currentDetail?.year || currentDetail?.vod_year || '未知' }}</p>
+          <p><span class="font-semibold text-ui-text">地区：</span>{{ currentDetail?.area || currentDetail?.vod_area || '未知' }}</p>
+          <p><span class="font-semibold text-ui-text">备注：</span>{{ currentDetail?.remarks || currentDetail?.vod_remarks || '无' }}</p>
         </div>
       </div>
 
       <div class="bear-panel p-4 sm:p-5">
         <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-lg font-black text-brown">播放设置</h3>
-          <span class="rounded-full bg-white/70 px-3 py-1 text-xs font-black text-brown-soft">当前剧：{{ currentShowLabel }}</span>
+          <h3 class="text-lg font-extrabold text-ui-text">播放设置</h3>
+          <span class="ui-chip">当前剧：{{ currentShowLabel }}</span>
         </div>
-        <div class="space-y-3 text-sm font-bold text-brown-soft">
-          <label class="flex items-center justify-between gap-3 rounded-3xl bg-white/70 px-4 py-3">
+        <div class="space-y-3 text-sm font-medium text-ui-muted">
+          <label class="ui-card flex items-center justify-between gap-3 px-4 py-3">
             <span>自动连播</span>
             <input
               v-model="autoplayEnabled"
               type="checkbox"
-              class="h-5 w-5 accent-[#ffb347]"
+              class="ui-checkbox"
               @change="saveAutoplay"
             />
           </label>
-          <label class="flex items-center justify-between gap-3 rounded-3xl bg-white/70 px-4 py-3">
+          <label class="ui-card flex items-center justify-between gap-3 px-4 py-3">
             <span>跳过片头片尾</span>
             <input
               :checked="skipProfile.enabled"
               type="checkbox"
-              class="h-5 w-5 accent-[#ffb347]"
+              class="ui-checkbox"
               @change="updateSkipProfile({ enabled: $event.target.checked })"
             />
           </label>
           <div class="grid gap-3 sm:grid-cols-2">
-            <label class="rounded-3xl bg-white/70 px-4 py-3">
+            <label class="ui-card px-4 py-3">
               <span class="mb-2 block">片头秒数</span>
               <input
                 :value="skipProfile.introDuration"
                 type="number"
                 min="0"                step="1"
                 inputmode="numeric"
-                class="h-11 w-full rounded-full border-4 border-[#c47d2c] bg-white/90 px-4 text-center text-base font-black text-brown outline-none"
+                class="ui-input h-11 text-center"
                 @change="updateSkipDuration('introDuration', $event.target.value)"
               />
             </label>
-            <label class="rounded-3xl bg-white/70 px-4 py-3">
+            <label class="ui-card px-4 py-3">
               <span class="mb-2 block">片尾秒数</span>
               <input
                 :value="skipProfile.endingDuration"
                 type="number"
                 min="0"                step="1"
                 inputmode="numeric"
-                class="h-11 w-full rounded-full border-4 border-[#c47d2c] bg-white/90 px-4 text-center text-base font-black text-brown outline-none"
+                class="ui-input h-11 text-center"
                 @change="updateSkipDuration('endingDuration', $event.target.value)"
               />
             </label>
@@ -181,15 +183,15 @@
 
       <div class="bear-panel p-4 sm:p-5">
         <div class="mb-3 flex items-center justify-between gap-2">
-          <h3 class="text-lg font-black text-brown">弹幕</h3>
-          <span class="rounded-full bg-honey px-3 py-1 text-xs font-black text-brown">
+          <h3 class="text-lg font-extrabold text-ui-text">弹幕</h3>
+          <span class="rounded-full bg-ui-accent/[0.14] px-3 py-1 text-xs font-semibold text-ui-accent">
             {{ danmakuStore.danmuItems.length }} 条
           </span>
         </div>
-        <div class="space-y-3 text-sm font-bold text-brown-soft">
+        <div class="space-y-3 text-sm font-medium text-ui-muted">
           <select
             v-model="sourceStore.selectedDanmuHostId"
-            class="h-11 w-full rounded-full border-4 border-[#c47d2c] bg-white/85 px-4 text-brown outline-none"
+            class="ui-input"
             @change="sourceStore.selectDanmuHost(sourceStore.selectedDanmuHostId)"
           >
             <option v-for="host in sourceStore.danmuHosts" :key="host.id" :value="host.id">{{ host.name }}</option>
@@ -202,15 +204,15 @@
           >
             {{ danmakuStore.loading ? '匹配中...' : '手动匹配弹幕' }}
           </BearButton>
-          <div class="flex items-center justify-between rounded-3xl bg-white/70 px-4 py-3">
+          <div class="ui-card flex items-center justify-between px-4 py-3">
             <span>弹幕时间差</span>
             <div class="flex items-center gap-2">
-              <button type="button" class="h-9 w-9 rounded-full border-2 border-[#c47d2c] bg-white text-lg font-black text-brown" :disabled="danmakuOffset <= -300" @click="adjustDanmakuOffset(-1)">−</button>
-              <span class="min-w-16 text-center text-brown">{{ danmakuOffset >= 0 ? '+' : '' }}{{ danmakuOffset }}秒</span>
-              <button type="button" class="h-9 w-9 rounded-full border-2 border-[#c47d2c] bg-white text-lg font-black text-brown" :disabled="danmakuOffset >= 300" @click="adjustDanmakuOffset(1)">+</button>
+              <button type="button" class="flex h-9 w-9 items-center justify-center rounded-ui border border-white/[0.10] bg-white/[0.045] text-lg font-semibold text-ui-text transition hover:bg-white/[0.075]" :disabled="danmakuOffset <= -300" @click="adjustDanmakuOffset(-1)">−</button>
+              <span class="min-w-16 text-center text-ui-text">{{ danmakuOffset >= 0 ? '+' : '' }}{{ danmakuOffset }}秒</span>
+              <button type="button" class="flex h-9 w-9 items-center justify-center rounded-ui border border-white/[0.10] bg-white/[0.045] text-lg font-semibold text-ui-text transition hover:bg-white/[0.075]" :disabled="danmakuOffset >= 300" @click="adjustDanmakuOffset(1)">+</button>
             </div>
           </div>
-          <p v-if="danmakuStore.error" class="text-xs text-[#b84f4f]">{{ danmakuStore.error }}</p>
+          <p v-if="danmakuStore.error" class="text-xs text-ui-danger">{{ danmakuStore.error }}</p>
         </div>
       </div>
     </div>
@@ -249,8 +251,8 @@
   />
 
   <BearModal :open="roomInviteOpen" title="一起观看" @close="roomInviteOpen = false">
-    <p class="text-sm font-bold text-brown-soft">复制下面的链接邀请其他人加入房间。</p>
-    <input :value="roomInviteLink" readonly class="mt-4 h-11 w-full rounded-full border-4 border-[#c47d2c] bg-white px-4 text-xs text-brown" @focus="$event.target.select()" />
+    <p class="text-sm font-medium text-ui-muted">复制下面的链接邀请其他人加入房间。</p>
+    <input :value="roomInviteLink" readonly class="ui-input mt-4 text-xs" @focus="$event.target.select()" />
     <BearButton full class="mt-4" @click="copyRoomLink">复制邀请链接</BearButton>
   </BearModal>
 </template>
@@ -258,6 +260,7 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import AppIcon from '@/components/common/AppIcon.vue'
 import BearButton from '@/components/common/BearButton.vue'
 import LoadingState from '@/components/common/LoadingState.vue'
 import ArtPlayerHost from '@/components/player/ArtPlayerHost.vue'

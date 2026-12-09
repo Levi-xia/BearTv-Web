@@ -2,10 +2,10 @@
   <BearModal :open="open" title="选择弹幕" @close="$emit('close')">
     <div class="space-y-4">
       <div>
-        <label class="mb-2 block text-sm font-black text-brown-soft">弹幕 Host</label>
+        <label class="mb-2 block ui-field-label">弹幕 Host</label>
         <select
           v-model="localHostId"
-          class="h-11 w-full rounded-full border-4 border-[#c47d2c] bg-white/85 px-4 text-brown outline-none"
+          class="ui-input"
           @change="handleHostChange"
         >
           <option v-for="host in sourceStore.danmuHosts" :key="host.id" :value="host.id">{{ host.name }}</option>
@@ -13,12 +13,12 @@
       </div>
 
       <div>
-        <label class="mb-2 block text-sm font-black text-brown-soft">剧集名称</label>
+        <label class="mb-2 block ui-field-label">剧集名称</label>
         <div class="flex gap-2">
           <input
             v-model="query"
             type="text"
-            class="h-11 min-w-0 flex-1 rounded-full border-4 border-[#c47d2c] bg-white/85 px-4 text-brown outline-none"
+            class="ui-input min-w-0 flex-1"
             placeholder="如：逐玉 S01E10"
             @keyup.enter="runSearch"
           />
@@ -32,15 +32,15 @@
         <button
           v-for="(match, index) in danmakuStore.matches"
           :key="match.episodeId || index"
-          class="w-full rounded-3xl border-2 border-white/70 bg-white/70 px-4 py-3 text-left transition hover:border-[#c47d2c] disabled:pointer-events-none disabled:opacity-60"
+          class="ui-card w-full px-4 py-3 text-left transition hover:border-ui-accent/30 hover:bg-white/[0.07] disabled:pointer-events-none disabled:opacity-60"
           :disabled="danmakuStore.loading"
           @click="selectMatch(match)"
         >
-          <p class="text-sm font-black text-brown">{{ match.animeTitle }}</p>
-          <p class="text-xs font-bold text-brown-soft">{{ match.episodeTitle }}</p>
+          <p class="text-sm font-bold text-ui-text">{{ match.animeTitle }}</p>
+          <p class="text-xs font-medium text-ui-muted">{{ match.episodeTitle }}</p>
         </button>
 
-        <p v-if="!danmakuStore.loading && !danmakuStore.matches.length" class="py-6 text-center text-sm font-bold text-brown-soft">
+        <p v-if="!danmakuStore.loading && !danmakuStore.matches.length" class="py-6 text-center text-sm font-bold text-ui-muted">
           {{ danmakuStore.error || '未找到匹配的弹幕' }}
         </p>
       </div>

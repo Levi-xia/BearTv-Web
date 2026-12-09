@@ -1,20 +1,20 @@
 <template>
   <BearModal :open="open" title="加入一起观看" @close="$emit('close')">
     <div class="space-y-4">
-      <p class="text-sm font-bold leading-6 text-brown-soft">粘贴邀请链接，或填写房间 ID 和邀请令牌。PWA 会在应用内打开房间。</p>
-      <input v-model="link" class="h-11 w-full rounded-full border-4 border-[#c47d2c] bg-white px-4 text-sm text-brown outline-none" placeholder="邀请链接，例如 /watch-room/..." />
+      <p class="text-sm font-medium leading-6 text-ui-muted">粘贴邀请链接，或填写房间 ID 和邀请令牌。PWA 会在应用内打开房间。</p>
+      <input v-model="link" class="ui-input" placeholder="邀请链接，例如 /watch-room/..." />
       <div class="grid gap-3 sm:grid-cols-2">
-        <input v-model="roomId" class="h-11 rounded-full border-4 border-[#c47d2c] bg-white px-4 text-sm text-brown outline-none" placeholder="房间 ID" />
-        <input v-model="invite" class="h-11 rounded-full border-4 border-[#c47d2c] bg-white px-4 text-sm text-brown outline-none" placeholder="邀请令牌" />
+        <input v-model="roomId" class="ui-input" placeholder="房间 ID" />
+        <input v-model="invite" class="ui-input" placeholder="邀请令牌" />
       </div>
       <button
         type="button"
-        class="w-full rounded-full border-2 border-white/80 bg-white/70 px-4 py-2 text-xs font-black text-brown-soft transition hover:bg-white"
+        class="flex min-h-10 w-full items-center justify-center rounded-ui border border-white/[0.10] bg-white/[0.045] px-4 py-2 text-xs font-semibold text-ui-muted transition hover:bg-white/[0.075] hover:text-ui-text"
         @click="clearFields"
       >
         清空输入
       </button>
-      <p v-if="error" class="text-sm font-bold text-[#b84f4f]">{{ error }}</p>
+      <p v-if="error" class="text-sm font-semibold text-ui-danger">{{ error }}</p>
       <BearButton full :disabled="joining" @click="join">进入房间</BearButton>
     </div>
   </BearModal>

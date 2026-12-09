@@ -1,6 +1,6 @@
 <template>
   <div
-    class="art-player-shell max-w-full overflow-hidden rounded-honey border-4 border-white/70 bg-[#120d09] shadow-honey"
+    class="art-player-shell max-w-full overflow-hidden rounded-card border border-white/[0.08] bg-ui-canvas shadow-ui-card"
   >
     <div ref="containerRef" class="aspect-video w-full max-w-full" />
     <!-- 状态条必须挂进 ArtPlayer 的 $player 内部，跟随它一起 rotate(90deg)。
@@ -312,7 +312,7 @@ onBeforeUnmount(() => {
   border: 1px solid rgb(255 255 255 / 0.18);
   border-radius: 999px;
   color: rgb(255 255 255 / 0.92);
-  background: rgb(18 13 9 / 0.62);
+  background: rgb(11 16 32 / 0.72);
   box-shadow: 0 3px 12px rgb(0 0 0 / 0.2);
   backdrop-filter: blur(6px);
   font-size: 11px;
@@ -329,17 +329,17 @@ onBeforeUnmount(() => {
   height: 6px;
   flex: 0 0 auto;
   border-radius: 50%;
-  background: #f1b24a;
-  box-shadow: 0 0 0 3px rgb(241 178 74 / 0.16);
+  background: #00e5ff;
+  box-shadow: 0 0 0 3px rgb(0 229 255 / 0.16);
 }
 
 .room-status-dot.is-connected {
-  background: #83d68a;
-  box-shadow: 0 0 0 3px rgb(131 214 138 / 0.16);
+  background: #48e08a;
+  box-shadow: 0 0 0 3px rgb(72 224 138 / 0.16);
 }
 
 .room-status-dot.is-reconnecting {
-  background: #f1b24a;
+  background: #00e5ff;
 }
 
 </style>

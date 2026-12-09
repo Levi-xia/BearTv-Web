@@ -1,35 +1,35 @@
 <template>
   <div class="space-y-5">
-    <div class="rounded-3xl bg-white/70 p-4">
+    <div class="ui-card p-4">
       <label class="flex items-center justify-between gap-4 text-left">
         <span>
-          <span class="block text-sm font-black text-brown">网页全屏覆盖状态栏</span>
-          <span class="mt-1 block text-xs font-bold text-brown-soft">iOS/iPad 网页全屏时使用黑色背景，PWA 下可延伸到状态栏区域</span>
+          <span class="block text-sm font-semibold text-ui-text">网页全屏覆盖状态栏</span>
+          <span class="mt-1 block text-xs font-medium leading-5 text-ui-muted">iOS/iPad 网页全屏时使用黑色背景，PWA 下可延伸到状态栏区域</span>
         </span>
         <input
           v-model="fullscreenCoverEnabled"
           type="checkbox"
-          class="h-6 w-6 shrink-0 accent-[#c47d2c]"
+          class="ui-checkbox"
           @change="syncFullscreenCoverSetting"
         />
       </label>
     </div>
 
-    <div class="rounded-3xl bg-white/70 p-4">
+    <div class="ui-card p-4">
       <label class="flex items-center justify-between gap-4 text-left">
         <span>
-          <span class="block text-sm font-black text-brown">弹幕省电模式</span>
-          <span class="mt-1 block text-xs font-bold text-brown-soft">单集弹幕过多时按时间均匀抽稀，减少同屏计算量以降低耗电发热，防重叠效果不受影响</span>
+          <span class="block text-sm font-semibold text-ui-text">弹幕省电模式</span>
+          <span class="mt-1 block text-xs font-medium leading-5 text-ui-muted">单集弹幕过多时按时间均匀抽稀，减少同屏计算量以降低耗电发热，防重叠效果不受影响</span>
         </span>
         <input
           v-model="danmakuPowerSaveEnabled"
           type="checkbox"
-          class="h-6 w-6 shrink-0 accent-[#c47d2c]"
+          class="ui-checkbox"
           @change="syncDanmakuPowerSave"
         />
       </label>
-      <label v-if="danmakuPowerSaveEnabled" class="mt-3 flex items-center justify-between gap-3 border-t border-white/60 pt-3 text-left">
-        <span class="text-xs font-bold text-brown-soft">同屏弹幕最高数量</span>
+      <label v-if="danmakuPowerSaveEnabled" class="mt-3 flex items-center justify-between gap-3 border-t border-white/[0.10] pt-3 text-left">
+        <span class="text-xs font-medium text-ui-muted">同屏弹幕最高数量</span>
         <input
           v-model.number="danmakuSampleThreshold"
           type="number"
@@ -37,26 +37,26 @@
           :max="danmakuSampleThresholdMax"
           step="500"
           inputmode="numeric"
-          class="h-9 w-28 rounded-full border-2 border-[#c47d2c] bg-white px-3 text-center text-xs font-black text-brown outline-none"
+          class="ui-input h-9 w-28 px-3 text-center text-xs"
           @change="syncDanmakuSampleThreshold"
         />
       </label>
     </div>
 
-    <div class="rounded-3xl bg-white/70 p-4">
+    <div class="ui-card p-4">
       <div class="mb-3 flex items-center justify-between">
-        <label class="text-xs font-black text-brown">内置数据源（{{ sourceStore.selectedApis.length }}/{{ sourceStore.builtinApis.length }}）</label>
+        <label class="text-xs font-semibold text-ui-text">内置数据源（{{ sourceStore.selectedApis.length }}/{{ sourceStore.builtinApis.length }}）</label>
         <div class="flex gap-2">
-          <button class="text-xs font-black text-brown-soft underline" @click="selectAllBuiltin">全选</button>
-          <button class="text-xs font-black text-brown-soft underline" @click="clearAllBuiltin">清空</button>
+          <button class="text-xs font-semibold text-ui-muted underline decoration-white/20 underline-offset-4 hover:text-ui-text" @click="selectAllBuiltin">全选</button>
+          <button class="text-xs font-semibold text-ui-muted underline decoration-white/20 underline-offset-4 hover:text-ui-text" @click="clearAllBuiltin">清空</button>
         </div>
       </div>
       <div class="flex max-h-40 flex-wrap gap-2 overflow-auto bear-scrollbar pr-1">
         <button
           v-for="site in sourceStore.builtinApis"
           :key="site.id"
-          class="rounded-full border-2 px-3 py-1 text-xs font-black transition"
-          :class="sourceStore.selectedApis.includes(site.id) ? 'border-[#c47d2c] bg-honey text-brown' : 'border-white/80 bg-white text-brown-soft'"
+          class="rounded-full border px-3 py-1 text-xs font-bold transition"
+          :class="sourceStore.selectedApis.includes(site.id) ? 'border-ui-accent/[0.35] bg-ui-accent/[0.12] text-ui-text' : 'border-white/[0.10] bg-white/[0.04] text-ui-muted'"
           @click="sourceStore.toggleApi(site.id)"
         >
           {{ site.name }}
@@ -64,50 +64,50 @@
       </div>
     </div>
 
-    <div class="rounded-3xl bg-white/70 p-4">
+    <div class="ui-card p-4">
       <div class="mb-3 flex items-center justify-between">
-        <label class="text-xs font-black text-brown">自定义 API（{{ sourceStore.customApis.length }}/5）</label>
+        <label class="text-xs font-semibold text-ui-text">自定义 API（{{ sourceStore.customApis.length }}/5）</label>
       </div>
       <div v-if="sourceStore.customApis.length" class="mb-3 space-y-2">
         <div
           v-for="(api, index) in sourceStore.customApis"
           :key="index"
-          class="flex items-center justify-between gap-2 rounded-2xl bg-white px-3 py-2 text-xs font-bold text-brown-soft"
+          class="flex items-center justify-between gap-2 rounded-ui border border-white/[0.08] bg-white/[0.04] px-3 py-2 text-xs font-medium text-ui-muted"
         >
           <div class="min-w-0">
-            <p class="truncate text-brown">{{ api.name }}</p>
+            <p class="truncate text-ui-text">{{ api.name }}</p>
             <p class="truncate">ID: {{ api.id }}</p>
             <p class="truncate">{{ api.url }}</p>
           </div>
           <div class="flex shrink-0 gap-2">
-            <button class="text-[#c47d2c]" @click="startEdit(index)">编辑</button>
-            <button class="text-[#b84f4f]" @click="sourceStore.removeCustomApi(index)">删除</button>
+            <button class="text-ui-accent" @click="startEdit(index)">编辑</button>
+            <button class="text-ui-danger" @click="sourceStore.removeCustomApi(index)">删除</button>
           </div>
         </div>
       </div>
       <div class="space-y-2">
-        <input v-model="form.id" placeholder="资源站 ID，例如 my_source" class="h-10 w-full rounded-full border-2 border-[#c47d2c] bg-white px-4 text-xs font-bold text-brown outline-none" />
-        <input v-model="form.name" placeholder="源名称" class="h-10 w-full rounded-full border-2 border-[#c47d2c] bg-white px-4 text-xs font-bold text-brown outline-none" />
-        <input v-model="form.url" placeholder="API 地址，如 https://example.com/api.php/provide/vod" class="h-10 w-full rounded-full border-2 border-[#c47d2c] bg-white px-4 text-xs font-bold text-brown outline-none" />
-        <input v-model="form.detail" placeholder="详情抓取地址（可选）" class="h-10 w-full rounded-full border-2 border-[#c47d2c] bg-white px-4 text-xs font-bold text-brown outline-none" />
+        <input v-model="form.id" placeholder="资源站 ID，例如 my_source" class="ui-input h-10 text-xs" />
+        <input v-model="form.name" placeholder="源名称" class="ui-input h-10 text-xs" />
+        <input v-model="form.url" placeholder="API 地址，如 https://example.com/api.php/provide/vod" class="ui-input h-10 text-xs" />
+        <input v-model="form.detail" placeholder="详情抓取地址（可选）" class="ui-input h-10 text-xs" />
         <div class="flex gap-2">
           <BearButton class="h-9 flex-1 text-xs" @click="submitForm">{{ editingIndex === null ? '添加' : '保存' }}</BearButton>
           <BearButton v-if="editingIndex !== null" variant="soft" class="h-9 px-4 text-xs" @click="cancelEdit">取消</BearButton>
         </div>
-        <p v-if="formError" class="text-xs text-[#b84f4f]">{{ formError }}</p>
+        <p v-if="formError" class="text-xs text-ui-danger">{{ formError }}</p>
       </div>
     </div>
 
-    <div class="rounded-3xl bg-white/70 p-4">
-      <label class="mb-3 block text-xs font-black text-brown">弹幕 Host</label>
+    <div class="ui-card p-4">
+      <label class="mb-3 block text-xs font-semibold text-ui-text">弹幕 Host</label>
       <div class="mb-3 space-y-2">
         <div
           v-for="(host, index) in sourceStore.danmuHosts"
           :key="host.id"
-          class="flex items-center justify-between gap-2 rounded-2xl bg-white px-3 py-2 text-xs font-bold text-brown-soft"
+          class="flex items-center justify-between gap-2 rounded-ui border border-white/[0.08] bg-white/[0.04] px-3 py-2 text-xs font-medium text-ui-muted"
         >
           <div class="min-w-0">
-            <p class="truncate text-brown">{{ host.name }}{{ host.builtin ? '（内置）' : '' }}</p>
+            <p class="truncate text-ui-text">{{ host.name }}{{ host.builtin ? '（内置）' : '' }}</p>
             <p class="truncate">{{ isDanmuHostVisible(host.id) ? host.baseUrl : '••••••••••••' }}</p>
           </div>
           <div class="flex shrink-0 gap-2">
@@ -117,18 +117,18 @@
               @toggle="toggleDanmuHost(host.id)"
             />
             <button
-              class="text-[#c47d2c]"
+              class="text-ui-accent"
               :class="{ 'opacity-40': sourceStore.selectedDanmuHostId === host.id }"
               @click="sourceStore.selectDanmuHost(host.id)"
             >
               {{ sourceStore.selectedDanmuHostId === host.id ? '使用中' : '设为默认' }}
             </button>
-            <button v-if="!host.builtin" class="text-[#b84f4f]" @click="sourceStore.removeDanmuHost(index)">删除</button>
+            <button v-if="!host.builtin" class="text-ui-danger" @click="sourceStore.removeDanmuHost(index)">删除</button>
           </div>
         </div>
       </div>
       <div class="space-y-2">
-        <input v-model="hostForm.name" placeholder="Host 名称" class="h-10 w-full rounded-full border-2 border-[#c47d2c] bg-white px-4 text-xs font-bold text-brown outline-none" />
+        <input v-model="hostForm.name" placeholder="Host 名称" class="ui-input h-10 text-xs" />
         <div class="relative">
           <input
             v-model="hostForm.baseUrl"
@@ -137,7 +137,7 @@
             autocapitalize="off"
             spellcheck="false"
             placeholder="Base URL，如 https://danmu.example.com"
-            class="h-10 w-full rounded-full border-2 border-[#c47d2c] bg-white px-4 pr-11 text-xs font-bold text-brown outline-none"
+            class="ui-input h-10 pr-11 text-xs"
           />
           <VisibilityToggleButton
             :visible="danmakuBaseUrlVisible"
@@ -153,7 +153,7 @@
             autocapitalize="off"
             spellcheck="false"
             placeholder="Token"
-            class="h-10 w-full rounded-full border-2 border-[#c47d2c] bg-white px-4 pr-11 text-xs font-bold text-brown outline-none"
+            class="ui-input h-10 pr-11 text-xs"
           />
           <VisibilityToggleButton
             :visible="danmakuTokenVisible"
@@ -162,12 +162,12 @@
           />
         </div>
         <BearButton class="h-9 w-full text-xs" @click="submitHostForm">添加弹幕 Host</BearButton>
-        <p v-if="hostFormError" class="text-xs text-[#b84f4f]">{{ hostFormError }}</p>
+        <p v-if="hostFormError" class="text-xs text-ui-danger">{{ hostFormError }}</p>
       </div>
     </div>
 
-    <div class="rounded-3xl bg-white/70 p-4">
-      <label class="mb-3 block text-xs font-black text-brown">统一后端地址</label>
+    <div class="ui-card p-4">
+      <label class="mb-3 block text-xs font-semibold text-ui-text">统一后端地址</label>
       <div class="flex gap-2">
         <div class="relative min-w-0 flex-1">
           <input
@@ -177,7 +177,7 @@
             autocapitalize="off"
             spellcheck="false"
             :placeholder="configState.accountApiUrl || 'https://api.example.com'"
-            class="h-10 w-full rounded-full border-2 border-[#c47d2c] bg-white px-4 pr-11 text-xs font-bold text-brown outline-none"
+            class="ui-input h-10 pr-11 text-xs"
           />
           <VisibilityToggleButton
             :visible="backendUrlVisible"
@@ -187,26 +187,26 @@
         </div>
         <BearButton class="h-10 px-4 text-xs" @click="saveBackend">保存</BearButton>
       </div>
-      <p v-if="backendMessage" class="mt-2 text-xs text-[#2f7d4b]">{{ backendMessage }}</p>
-      <p v-if="backendError" class="mt-2 text-xs text-[#b84f4f]">{{ backendError }}</p>
+      <p v-if="backendMessage" class="mt-2 text-xs text-ui-success">{{ backendMessage }}</p>
+      <p v-if="backendError" class="mt-2 text-xs text-ui-danger">{{ backendError }}</p>
     </div>
 
-    <div class="rounded-3xl bg-white/70 p-4">
-      <label class="mb-3 block text-xs font-black text-brown">配置导入</label>
+    <div class="ui-card p-4">
+      <label class="mb-3 block text-xs font-semibold text-ui-text">配置导入</label>
       <div class="space-y-2">
         <input
           v-model="importUrl"
           type="url"
           placeholder="配置链接"
-          class="h-10 w-full rounded-full border-2 border-[#c47d2c] bg-white px-4 text-xs font-bold text-brown outline-none"
+          class="ui-input h-10 text-xs"
         />
         <BearButton class="h-9 w-full text-xs" :disabled="importing" @click="importFromUrl">
           {{ importing ? '导入中…' : '从链接导入' }}
         </BearButton>
-        <p v-if="importError" class="text-xs text-[#b84f4f]">{{ importError }}</p>
-        <p v-if="importMessage" class="text-xs text-[#2f7d4b]">{{ importMessage }}</p>
-        <p v-for="error in configState.errors" :key="error" class="text-xs text-[#b84f4f]">{{ error }}</p>
-        <button v-if="configState.hasImportedConfig" class="text-xs font-black text-[#b84f4f] underline" @click="clearImport">
+        <p v-if="importError" class="text-xs text-ui-danger">{{ importError }}</p>
+        <p v-if="importMessage" class="text-xs text-ui-success">{{ importMessage }}</p>
+        <p v-for="error in configState.errors" :key="error" class="text-xs text-ui-danger">{{ error }}</p>
+        <button v-if="configState.hasImportedConfig" class="text-xs font-semibold text-ui-danger underline decoration-ui-danger/30 underline-offset-4" @click="clearImport">
           清除本机导入配置
         </button>
       </div>

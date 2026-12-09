@@ -4,9 +4,21 @@
 
 @layer base {
   :root {
-    color: #8b5a2b;
-    background: #fff6e6;
-    font-family: "Comic Sans MS", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --beartv-bg: 4 6 13;
+    --beartv-surface: 11 16 32;
+    --beartv-elevated: 17 24 42;
+    --beartv-text: 242 246 255;
+    --beartv-muted: 168 179 199;
+    --beartv-accent: 78 168 255;
+    --beartv-cyan: 0 229 255;
+    --beartv-ink: 4 18 31;
+    --beartv-danger: 255 107 107;
+    --beartv-success: 72 224 138;
+    --beartv-warning: 255 206 77;
+    color: rgb(var(--beartv-text));
+    background: rgb(var(--beartv-bg));
+    color-scheme: dark;
+    font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -23,6 +35,7 @@
     min-height: 100vh;
     margin: 0;
     overflow-x: hidden;
+    background: rgb(var(--beartv-bg));
     /* 关闭双击缩放，同时保留单指滚动与双指手势 */
     touch-action: manipulation;
     -webkit-text-size-adjust: 100%;
@@ -40,15 +53,72 @@
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
   }
+
+  ::selection {
+    background: rgb(var(--beartv-accent) / 0.32);
+    color: rgb(var(--beartv-text));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--beartv-cyan) / 0.72);
+    outline-offset: 2px;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: rgb(var(--beartv-text));
+    box-shadow: 0 0 0 1000px rgb(var(--beartv-elevated)) inset;
+  }
 }
 
 @layer components {
   .bear-panel {
-    @apply rounded-honey border-4 border-white/70 bg-milk/90 shadow-honey backdrop-blur-md;
+    @apply rounded-panel border border-white/[0.10] bg-ui-surface/90 shadow-ui-card backdrop-blur-xl;
+  }
+
+  .ui-card {
+    @apply rounded-card border border-white/[0.08] bg-white/[0.045];
+  }
+
+  .ui-input {
+    @apply h-11 w-full rounded-ui border border-white/[0.14] bg-white/[0.06] px-4 text-sm font-medium text-ui-text outline-none transition placeholder:text-ui-muted/60 hover:border-white/[0.20] focus:border-ui-cyan/70 focus:bg-white/[0.075];
+  }
+
+  .ui-field-label {
+    @apply text-xs font-semibold text-ui-muted;
+  }
+
+  .ui-checkbox {
+    @apply relative h-5 w-5 shrink-0 appearance-none rounded-md border border-white/[0.20] bg-white/[0.055] transition;
+  }
+
+  .ui-checkbox:checked {
+    @apply border-ui-accent bg-ui-accent;
+  }
+
+  .ui-checkbox:checked::after {
+    position: absolute;
+    top: 1px;
+    left: 5px;
+    width: 6px;
+    height: 10px;
+    border: solid rgb(var(--beartv-ink));
+    border-width: 0 2px 2px 0;
+    content: "";
+    transform: rotate(45deg);
+  }
+
+  .ui-chip {
+    @apply inline-flex items-center rounded-full border border-white/[0.10] bg-white/[0.055] px-3 py-1 text-xs font-semibold text-ui-muted transition;
+  }
+
+  .ui-chip-active {
+    @apply border-ui-accent/45 bg-ui-accent/15 text-ui-text;
   }
 
   .bear-scrollbar {
-    scrollbar-color: #ffb347 #fff6e6;
+    scrollbar-color: rgb(var(--beartv-accent) / 0.48) transparent;
     scrollbar-width: thin;
   }
 
@@ -58,19 +128,20 @@
   }
 
   .bear-scrollbar::-webkit-scrollbar-track {
-    background: #fff6e6;
+    background: transparent;
     border-radius: 999px;
   }
 
   .bear-scrollbar::-webkit-scrollbar-thumb {
-    background: #ffb347;
-    border: 2px solid #fff6e6;
+    background: rgb(var(--beartv-accent) / 0.38);
+    border: 2px solid transparent;
     border-radius: 999px;
+    background-clip: padding-box;
   }
 
   .player-page {
-    background: #120d09;
-    color: #fff6e6;
+    background: rgb(var(--beartv-bg));
+    color: rgb(var(--beartv-text));
   }
 }
 
@@ -224,7 +295,7 @@
   padding: 0;
   border: 1px solid rgb(255 255 255 / 0.22);
   border-radius: 50%;
-  background: rgb(18 13 9 / 0.66);
+  background: rgb(11 16 32 / 0.72);
   color: rgb(255 255 255 / 0.9);
   cursor: pointer;
   backdrop-filter: blur(6px);
@@ -235,7 +306,7 @@
   transform: translateY(10px);
 }
 .art-video-player .room-chat-toggle.is-open {
-  background: rgb(196 125 44 / 0.85);
+  background: rgb(78 168 255 / 0.82);
 }
 .art-video-player .room-chat-badge {
   position: absolute;
@@ -245,8 +316,8 @@
   height: 16px;
   padding: 0 4px;
   border-radius: 999px;
-  background: #c47d2c;
-  color: #fff;
+  background: #4ea8ff;
+  color: #04121f;
   font-size: 10px;
   font-weight: 700;
   line-height: 16px;
@@ -257,7 +328,7 @@
   padding: 6px 9px;
   border: 1px solid rgb(255 255 255 / 0.16);
   border-radius: 12px;
-  background: rgb(18 13 9 / 0.66);
+  background: rgb(11 16 32 / 0.72);
   box-shadow: 0 3px 12px rgb(0 0 0 / 0.2);
   backdrop-filter: blur(6px);
   color: rgb(255 255 255 / 0.92);
@@ -284,19 +355,19 @@
 }
 .art-video-player .room-chat-bubble.is-own {
   border-radius: 12px 12px 3px 12px;
-  background: rgb(196 125 44 / 0.72);
+  background: rgb(78 168 255 / 0.72);
 }
 .art-video-player .room-chat-bubble.is-system {
   align-self: center;
   border: 0;
-  background: rgb(18 13 9 / 0.45);
+  background: rgb(11 16 32 / 0.58);
   color: rgb(255 255 255 / 0.7);
   font-size: 10px;
 }
 /* 发送人名字作为行内前缀「name：正文」：不独占一行、不额外占高度，
    短消息整条单行显示，超过最大宽度才和正文一起折行。 */
 .art-video-player .room-chat-name {
-  color: #f1b24a;
+  color: #00e5ff;
   font-size: 11px;
 }
 /* 系统消息前缀「系统：」弱化显示，与正文区分 */
@@ -313,7 +384,7 @@
   padding: 8px;
   border: 1px solid rgb(255 255 255 / 0.2);
   border-radius: 12px;
-  background: rgb(18 13 9 / 0.88);
+  background: rgb(11 16 32 / 0.92);
   backdrop-filter: blur(8px);
 }
 .art-video-player .room-chat-input-row {
@@ -333,14 +404,14 @@
   outline: none;
 }
 .art-video-player .room-chat-input::placeholder { color: rgb(255 255 255 / 0.45); }
-.art-video-player .room-chat-input:focus { border-color: #c47d2c; }
+.art-video-player .room-chat-input:focus { border-color: rgb(0 229 255 / 0.72); }
 .art-video-player .room-chat-send {
   height: 30px;
   padding: 0 10px;
   border: 0;
   border-radius: 8px;
-  background: #c47d2c;
-  color: #fff;
+  background: linear-gradient(90deg, #4ea8ff, #00e5ff);
+  color: #04121f;
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;

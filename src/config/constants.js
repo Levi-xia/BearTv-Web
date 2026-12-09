@@ -3,9 +3,9 @@
  * 对应 LeviTV js/config.js 中的 SITE_CONFIG / PROXY_URL 等
  */
 export const SITE_CONFIG = {
-  name: '熊熊TV',
-  shortName: 'BearTV',
-  description: '免费在线视频搜索与观看平台 · 蜂蜜熊主题',
+  name: '熊熊 TV',
+  shortName: '熊熊 TV',
+  description: '免费在线视频搜索与观看平台',
 }
 
 // 代理前缀：Cloudflare Pages Functions 用 functions/proxy/[[path]].js 直接命中 /proxy/*，

@@ -3,18 +3,24 @@
     <input
       :value="modelValue"
       type="text"
-      class="h-14 min-w-0 flex-1 rounded-full border-4 border-[#c47d2c] bg-white/85 px-6 text-lg font-bold text-brown shadow-paw outline-none placeholder:text-base placeholder:text-brown-soft/60 focus:border-honey-deep sm:h-16 sm:px-7"
-      placeholder="输入关键词，例如：流浪地球、熊出没、热门"
+      class="ui-input h-14 min-w-0 flex-1 rounded-ui px-5 text-base shadow-ui-soft sm:h-16 sm:px-6 sm:text-lg"
+      placeholder="搜索电影、剧集、动漫或关键词"
       @input="$emit('update:modelValue', $event.target.value)"
       @keyup.enter="$emit('search')"
     />
-    <BearButton class="h-14 shrink-0 whitespace-nowrap px-6 text-base sm:h-16 sm:px-8" :disabled="loading" @click="$emit('search')">
-      {{ loading ? '🍯 搜索中' : '🔎 搜索' }}
+    <BearButton class="h-14 shrink-0 whitespace-nowrap rounded-ui px-5 text-base sm:h-16 sm:px-7" :disabled="loading" @click="$emit('search')">
+      <span
+        v-if="loading"
+        class="h-4 w-4 animate-spin rounded-full border border-ui-ink/25 border-t-ui-ink"
+      />
+      <AppIcon v-else name="search" :size="18" />
+      {{ loading ? '搜索中' : '搜索' }}
     </BearButton>
   </div>
 </template>
 
 <script setup>
+import AppIcon from '@/components/common/AppIcon.vue'
 import BearButton from '@/components/common/BearButton.vue'
 
 defineProps({

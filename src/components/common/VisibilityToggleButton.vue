@@ -1,7 +1,7 @@
 <template>
   <button
     type="button"
-    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-brown-soft transition hover:bg-honey hover:text-brown focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c47d2c]"
+    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-ui-muted transition hover:bg-white/[0.075] hover:text-ui-text focus-visible:outline-2 focus-visible:outline-ui-cyan/70"
     :aria-label="visible ? '隐藏内容' : '显示内容'"
     :title="visible ? '隐藏内容' : '显示内容'"
     @click="$emit('toggle')"

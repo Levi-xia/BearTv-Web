@@ -1,12 +1,12 @@
 <template>
   <main class="mx-auto flex min-h-[70vh] max-w-xl items-center px-4 py-8">
     <section class="bear-panel w-full p-6 text-center">
-      <h1 class="text-xl font-black text-brown">一起观看</h1>
-      <p class="mt-3 text-sm font-bold text-brown-soft">{{ watchRoom.error || status }}</p>
-      <button v-if="account.backendChecked && !account.isAuthed" class="mt-5 bear-button" type="button" @click="account.openLogin()">登录后加入房间</button>
+      <h1 class="text-xl font-extrabold text-ui-text">一起观看</h1>
+      <p class="mt-3 text-sm font-medium text-ui-muted">{{ watchRoom.error || status }}</p>
+      <button v-if="account.backendChecked && !account.isAuthed" class="mt-5 rounded-ui bg-gradient-to-r from-ui-accent to-ui-cyan px-4 py-2 text-sm font-bold text-ui-ink" type="button" @click="account.openLogin()">登录后加入房间</button>
       <button
         v-if="watchRoom.state?.content"
-        class="mt-5 rounded-full border-2 border-[#c47d2c] bg-honey px-5 py-3 text-sm font-black text-brown"
+        class="mt-5 rounded-ui bg-gradient-to-r from-ui-accent to-ui-cyan px-5 py-3 text-sm font-bold text-ui-ink"
         type="button"
         @click="enterPlayback"
       >

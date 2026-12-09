@@ -7,17 +7,17 @@
       <SearchBar v-model="searchStore.query" :loading="searchStore.loading" @search="doSearch" />
 
       <div v-if="searchStore.searchHistory.length" class="flex flex-wrap items-center justify-center gap-2">
-        <span class="text-xs font-black text-brown-soft">🕘 最近搜索：</span>
+        <span class="text-xs font-semibold text-ui-muted">最近搜索</span>
         <button
           v-for="(keyword, index) in searchStore.searchHistory"
           :key="keyword"
-          class="rounded-full border-2 border-white/70 bg-white/70 px-3 py-1 text-xs font-black text-brown-soft transition hover:border-[#c47d2c] hover:text-brown"
+          class="ui-chip hover:border-ui-accent/30 hover:bg-ui-accent/10 hover:text-ui-text"
           @click="searchKeyword(keyword)"
         >
           {{ keyword }}
         </button>
         <button
-          class="text-xs font-bold text-brown-soft underline"
+          class="text-xs font-semibold text-ui-muted underline decoration-white/20 underline-offset-4 hover:text-ui-text"
           @click="searchStore.clearHistory"
         >清空</button>
       </div>
@@ -26,18 +26,18 @@
     <div v-if="hasSearched" class="mx-auto mt-6 max-w-6xl">
       <LoadingState v-if="searchStore.loading">正在从各个数据源里找熊熊内容...</LoadingState>
 
-      <div v-if="searchStore.error" class="bear-panel border-4 border-[#b84f4f]/40 bg-[#fff0ee] p-4 text-sm font-bold text-[#b84f4f]">
+      <div v-if="searchStore.error" class="bear-panel border-ui-danger/25 bg-ui-danger/10 p-4 text-sm font-semibold text-ui-danger">
         {{ searchStore.error }}
       </div>
 
-      <EmptyState v-else-if="!searchStore.loading && !searchStore.results.length && searchStore.lastQuery" icon="🐾" title="没有找到结果">
+      <EmptyState v-else-if="!searchStore.loading && !searchStore.results.length && searchStore.lastQuery" icon="search" title="没有找到结果">
         尝试换个关键词，或者切换更多数据源。
       </EmptyState>
 
       <ResultGrid v-else-if="!searchStore.loading" :items="searchStore.results" :loading-key="openingKey" @open="openDetail" />
     </div>
 
-    <div v-if="detailError" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-full border-2 border-[#b84f4f]/40 bg-[#fff0ee] px-4 py-2 text-sm font-bold text-[#b84f4f] shadow-paw-sm">
+    <div v-if="detailError" class="fixed bottom-4 left-1/2 z-50 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-ui border border-ui-danger/30 bg-ui-surface/95 px-4 py-2 text-sm font-semibold text-ui-danger shadow-ui-card backdrop-blur-xl">
       {{ detailError }}
     </div>
 

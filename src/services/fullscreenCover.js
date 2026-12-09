@@ -4,7 +4,7 @@ import { readJson, writeJson } from './storage'
 export const FULLSCREEN_COVER_CHANGE_EVENT = 'beartv:fullscreen-cover-change'
 export const FULLSCREEN_COVER_CLASS = 'beartv-fullscreen-cover'
 
-const DEFAULT_THEME_COLOR = '#ffb347'
+const DEFAULT_THEME_COLOR = '#04060D'
 const DEFAULT_STATUS_BAR_STYLE = 'default'
 const COVER_THEME_COLOR = '#000000'
 const COVER_STATUS_BAR_STYLE = 'black-translucent'

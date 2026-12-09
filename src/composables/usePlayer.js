@@ -73,7 +73,7 @@ export async function createPlayer(container, { url, title, resumeTime, playback
     autoPlayback: false,
     hotkey: false,
     autoOrientation: true,
-    theme: '#ffb347',
+    theme: '#4EA8FF',
     lang: navigator.language.toLowerCase(),
     moreVideoAttr: { crossOrigin: 'anonymous' },
     // ArtPlayer 校验 customType 必须是对象，不能是 undefined（否则构造函数抛

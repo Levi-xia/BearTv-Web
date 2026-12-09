@@ -1,8 +1,8 @@
 <template>
   <BearModal :open="accountStore.adminOpen" title="账号管理" @close="close">
     <div class="space-y-5">
-      <div class="rounded-3xl bg-white/70 p-4">
-        <p class="text-sm font-black text-brown">新建普通账号</p>
+      <div class="ui-card p-4">
+        <p class="text-sm font-bold text-ui-text">新建普通账号</p>
         <form class="mt-3 space-y-3" @submit.prevent="submitCreate">
           <div class="grid gap-3 sm:grid-cols-2">
             <input
@@ -11,14 +11,14 @@
               autocomplete="off"
               autocapitalize="off"
               spellcheck="false"
-              class="h-11 w-full rounded-full border-2 border-[#c47d2c] bg-white px-4 text-sm font-bold text-brown outline-none"
+              class="ui-input"
               placeholder="用户名（3-32 位字母/数字/_-）"
             />
             <input
               v-model="createPassword"
               type="password"
               autocomplete="new-password"
-              class="h-11 w-full rounded-full border-2 border-[#c47d2c] bg-white px-4 text-sm font-bold text-brown outline-none"
+              class="ui-input"
               placeholder="初始密码（至少 6 位）"
             />
           </div>
@@ -28,41 +28,41 @@
             </BearButton>
           </div>
         </form>
-        <p v-if="createError" class="mt-2 text-xs font-bold text-[#b84f4f]">{{ createError }}</p>
+        <p v-if="createError" class="mt-2 text-xs font-semibold text-ui-danger">{{ createError }}</p>
       </div>
 
       <div>
         <div class="mb-2 flex items-center justify-between">
-          <p class="text-sm font-black text-brown">账号列表（{{ users.length }}）</p>
-          <button class="text-xs font-black text-brown-soft underline" type="button" :disabled="loading" @click="loadUsers">
+          <p class="text-sm font-bold text-ui-text">账号列表（{{ users.length }}）</p>
+          <button class="text-xs font-bold text-ui-muted underline" type="button" :disabled="loading" @click="loadUsers">
             {{ loading ? '加载中...' : '刷新' }}
           </button>
         </div>
 
-        <p v-if="listError" class="mb-2 text-xs font-bold text-[#b84f4f]">{{ listError }}</p>
+        <p v-if="listError" class="mb-2 text-xs font-bold text-ui-danger">{{ listError }}</p>
 
         <div v-if="users.length" class="space-y-2">
           <div
             v-for="item in users"
             :key="item.id"
-            class="rounded-3xl bg-white/70 p-3"
+            class="ui-card p-3"
           >
             <div class="flex flex-wrap items-center gap-2">
-              <span class="truncate text-sm font-black text-brown">{{ item.username }}</span>
-              <span class="rounded-full bg-honey px-2 py-0.5 text-[10px] font-black text-brown">
+              <span class="truncate text-sm font-bold text-ui-text">{{ item.username }}</span>
+              <span class="rounded-full bg-ui-accent/[0.14] px-2 py-0.5 text-[10px] font-semibold text-ui-accent">
                 {{ item.role === 'admin' ? '管理员' : '普通账号' }}
               </span>
               <span
                 v-if="item.disabled"
-                class="rounded-full bg-[#fde8e6] px-2 py-0.5 text-[10px] font-black text-[#b84f4f]"
+                class="rounded-full bg-ui-danger/10 px-2 py-0.5 text-[10px] font-semibold text-ui-danger"
               >已停用</span>
-              <span v-if="item.id === accountStore.user?.id" class="text-[10px] font-black text-brown-soft">当前账号</span>
-              <span class="ml-auto text-[10px] font-bold text-brown-soft">{{ formatDate(item.createdAt) }}</span>
+              <span v-if="item.id === accountStore.user?.id" class="text-[10px] font-bold text-ui-muted">当前账号</span>
+              <span class="ml-auto text-[10px] font-bold text-ui-muted">{{ formatDate(item.createdAt) }}</span>
             </div>
 
             <div v-if="canManage(item)" class="mt-2 flex flex-wrap items-center justify-end gap-2">
               <button
-                class="rounded-full border-2 border-white bg-white px-3 py-1 text-[11px] font-black text-brown-soft transition hover:border-[#c47d2c] hover:text-brown"
+                class="rounded-full border border-white/[0.10] bg-white/[0.045] px-3 py-1 text-[11px] font-semibold text-ui-muted transition hover:border-ui-accent/30 hover:text-ui-text"
                 type="button"
                 :disabled="busyId === item.id"
                 @click="toggleDisabled(item)"
@@ -70,7 +70,7 @@
                 {{ item.disabled ? '启用' : '停用' }}
               </button>
               <button
-                class="rounded-full border-2 border-white bg-white px-3 py-1 text-[11px] font-black text-brown-soft transition hover:border-[#c47d2c] hover:text-brown"
+                class="rounded-full border border-white/[0.10] bg-white/[0.045] px-3 py-1 text-[11px] font-semibold text-ui-muted transition hover:border-ui-accent/30 hover:text-ui-text"
                 type="button"
                 :disabled="busyId === item.id"
                 @click="toggleReset(item)"
@@ -78,8 +78,8 @@
                 重置密码
               </button>
               <button
-                class="rounded-full border-2 border-white bg-white px-3 py-1 text-[11px] font-black transition"
-                :class="confirmDeleteId === item.id ? 'border-[#b84f4f] text-[#b84f4f]' : 'text-brown-soft hover:border-[#b84f4f] hover:text-[#b84f4f]'"
+                class="rounded-full border bg-white/[0.045] px-3 py-1 text-[11px] font-semibold transition"
+                :class="confirmDeleteId === item.id ? 'border-ui-danger/[0.55] text-ui-danger' : 'text-ui-muted hover:border-ui-danger/[0.55] hover:text-ui-danger'"
                 type="button"
                 :disabled="busyId === item.id"
                 @click="remove(item)"
@@ -93,7 +93,7 @@
                 v-model="resetPasswordValue"
                 type="password"
                 autocomplete="new-password"
-                class="h-9 min-w-0 flex-1 rounded-full border-2 border-[#c47d2c] bg-white px-3 text-xs font-bold text-brown outline-none"
+                class="ui-input h-9 min-w-0 flex-1 px-3 text-xs"
                 placeholder="新密码（至少 6 位）"
               />
               <BearButton type="submit" class="h-9 shrink-0 px-3 text-[11px]" :disabled="busyId === item.id">
@@ -103,10 +103,10 @@
           </div>
         </div>
 
-        <p v-else-if="!loading" class="rounded-3xl bg-white/60 p-4 text-sm text-brown-soft">暂无账号。</p>
+        <p v-else-if="!loading" class="ui-card p-4 text-sm text-ui-muted">暂无账号。</p>
       </div>
 
-      <p class="text-[11px] font-bold leading-relaxed text-brown-soft">
+      <p class="text-[11px] font-bold leading-relaxed text-ui-muted">
         管理员账号不能在这里被停用或删除；如需调整请使用账号本人登录后修改密码。
       </p>
     </div>

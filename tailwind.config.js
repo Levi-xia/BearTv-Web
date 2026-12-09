@@ -4,41 +4,36 @@ export default {
   theme: {
     extend: {
       colors: {
-        honey: '#ffcf6b',
-        'honey-deep': '#ffb347',
-        cream: '#fff6e6',
-        brown: '#8b5a2b',
-        'brown-soft': '#a9754f',
-        pink: '#ffb3c6',
-        leaf: '#a8d5a2',
-        milk: '#fffaf0',
+        ui: {
+          canvas: 'rgb(var(--beartv-bg) / <alpha-value>)',
+          surface: 'rgb(var(--beartv-surface) / <alpha-value>)',
+          elevated: 'rgb(var(--beartv-elevated) / <alpha-value>)',
+          text: 'rgb(var(--beartv-text) / <alpha-value>)',
+          muted: 'rgb(var(--beartv-muted) / <alpha-value>)',
+          accent: 'rgb(var(--beartv-accent) / <alpha-value>)',
+          cyan: 'rgb(var(--beartv-cyan) / <alpha-value>)',
+          ink: 'rgb(var(--beartv-ink) / <alpha-value>)',
+          danger: 'rgb(var(--beartv-danger) / <alpha-value>)',
+          success: 'rgb(var(--beartv-success) / <alpha-value>)',
+          warning: 'rgb(var(--beartv-warning) / <alpha-value>)',
+        },
       },
       fontFamily: {
-        bear: ['Comic Sans MS', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'sans-serif'],
+        sans: ['PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'sans-serif'],
+        bear: ['PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'sans-serif'],
       },
       boxShadow: {
-        paw: '0 10px 0 #c47d2c, 0 18px 28px rgba(139, 90, 43, 0.16)',
-        'paw-sm': '0 5px 0 #c47d2c, 0 10px 18px rgba(139, 90, 43, 0.14)',
-        honey: '0 18px 50px rgba(139, 90, 43, 0.18)',
-        insetHoney: 'inset 0 4px 12px rgba(255, 255, 255, 0.6)',
+        'ui-card': '0 18px 48px rgba(0, 0, 0, 0.3)',
+        'ui-soft': '0 8px 24px rgba(0, 0, 0, 0.2)',
+        glow: '0 12px 36px rgba(78, 168, 255, 0.24)',
       },
       borderRadius: {
-        bear: '2rem',
-        honey: '2.5rem',
+        ui: '0.875rem',
+        card: '1.25rem',
+        panel: '1.5rem',
       },
       animation: {
-        floaty: 'floaty 5s ease-in-out infinite',
-        wobble: 'wobble 4s ease-in-out infinite',
-      },
-      keyframes: {
-        floaty: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
-        wobble: {
-          '0%, 100%': { transform: 'rotate(-2deg)' },
-          '50%': { transform: 'rotate(2deg)' },
-        },
+        'soft-pulse': 'soft-pulse 1.8s ease-in-out infinite',
       },
     },
   },

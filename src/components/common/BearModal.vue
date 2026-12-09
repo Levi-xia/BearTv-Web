@@ -1,12 +1,20 @@
 <template>
   <Teleport to="body">
-    <div v-if="open" class="fixed inset-0 z-[90] flex items-center justify-center bg-[#3c2518]/60 px-4 py-6 backdrop-blur-sm" @click.self="handleBackdropClick">
+    <div v-if="open" class="fixed inset-0 z-[90] flex items-center justify-center bg-black/75 px-4 py-6 backdrop-blur-md" @click.self="handleBackdropClick">
       <div class="bear-panel max-h-[90vh] w-full max-w-4xl overflow-hidden p-0">
-        <div class="flex items-center justify-between border-b-4 border-white/60 px-5 py-4">
-          <h2 class="text-lg font-black text-brown">{{ title }}</h2>
-          <BearButton v-if="closeable" variant="soft" class="h-10 w-10 p-0" @click="$emit('close')">✕</BearButton>
+        <div class="flex items-center justify-between border-b border-white/[0.09] px-5 py-4 sm:px-6">
+          <h2 class="text-lg font-extrabold tracking-wide text-ui-text">{{ title }}</h2>
+          <button
+            v-if="closeable"
+            type="button"
+            class="flex h-9 w-9 items-center justify-center rounded-full text-ui-muted transition hover:bg-white/[0.075] hover:text-ui-text"
+            aria-label="关闭"
+            @click="$emit('close')"
+          >
+            <AppIcon name="close" :size="19" />
+          </button>
         </div>
-        <div class="max-h-[calc(90vh-5.5rem)] overflow-auto bear-scrollbar p-5">
+        <div class="max-h-[calc(90vh-5.25rem)] overflow-auto bear-scrollbar p-5 sm:p-6">
           <slot />
         </div>
       </div>
@@ -15,7 +23,7 @@
 </template>
 
 <script setup>
-import BearButton from './BearButton.vue'
+import AppIcon from './AppIcon.vue'
 
 const props = defineProps({
   open: { type: Boolean, default: false },

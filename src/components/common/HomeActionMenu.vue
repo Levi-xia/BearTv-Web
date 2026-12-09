@@ -1,21 +1,21 @@
 <template>
   <div>
     <button
-      class="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full border-2 border-white/70 bg-white/80 px-3 text-lg font-black text-brown shadow-paw-sm transition hover:-translate-y-0.5 hover:border-[#c47d2c] hover:bg-white sm:px-4 sm:text-sm"
+      class="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-ui border border-white/[0.10] bg-white/[0.055] px-3 text-sm font-semibold text-ui-text transition hover:border-ui-accent/[0.35] hover:bg-white/[0.085] sm:px-4"
       type="button"
       aria-label="打开功能菜单"
       :aria-expanded="open"
       aria-controls="home-action-drawer"
       @click="open = true"
     >
-      <span aria-hidden="true">☰</span>
+      <AppIcon name="menu" :size="19" />
       <span class="hidden sm:inline">菜单</span>
     </button>
 
     <Teleport to="body">
       <div v-if="open" class="fixed inset-0 z-[85]" @keydown.esc="close">
         <button
-          class="absolute inset-0 h-full w-full cursor-default bg-[#3c2518]/45 backdrop-blur-[2px]"
+          class="absolute inset-0 h-full w-full cursor-default bg-black/65 backdrop-blur-[2px]"
           type="button"
           aria-label="关闭功能菜单"
           tabindex="-1"
@@ -31,44 +31,45 @@
           aria-labelledby="home-action-drawer-title"
           tabindex="-1"
         >
-          <header class="flex items-center justify-between border-b-4 border-white/60 px-4 py-3">
+          <header class="flex items-center justify-between border-b border-white/[0.08] px-4 py-3.5">
             <div>
-              <p class="text-xs font-black uppercase tracking-[0.16em] text-brown-soft">Tools</p>
-              <h2 id="home-action-drawer-title" class="text-lg font-black text-brown">功能菜单</h2>
+              <p class="text-[11px] font-semibold tracking-[0.16em] text-ui-muted">TOOLS</p>
+              <h2 id="home-action-drawer-title" class="mt-0.5 text-lg font-extrabold text-ui-text">功能菜单</h2>
             </div>
             <button
-              class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white/70 bg-white/80 text-base font-black text-brown shadow-paw-sm transition hover:-translate-y-0.5 hover:border-[#c47d2c]"
+              class="flex h-9 w-9 items-center justify-center rounded-full text-ui-muted transition hover:bg-white/[0.075] hover:text-ui-text"
               type="button"
               aria-label="关闭功能菜单"
               @click="close"
             >
-              ×
+              <AppIcon name="close" :size="19" />
             </button>
           </header>
 
-          <div class="space-y-3 overflow-auto p-4">
+          <div class="space-y-2.5 overflow-auto p-3.5">
             <button
               v-for="action in actions"
               :key="action.id"
-              class="group flex w-full items-center gap-3 rounded-honey border-2 border-white/70 bg-white/70 p-3 text-left shadow-paw-sm transition hover:-translate-y-0.5 hover:border-[#c47d2c] hover:bg-white"
+              class="group flex w-full items-center gap-3 rounded-card border border-white/[0.08] bg-white/[0.035] p-3 text-left transition hover:border-ui-accent/25 hover:bg-white/[0.07]"
               type="button"
               @click="selectAction(action.id)"
             >
-              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-honey text-xl uppercase shadow-[inset_0_-2px_0_rgba(196,125,44,0.35)]" aria-hidden="true">
-                {{ action.icon }}
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-ui bg-ui-accent/[0.12] text-sm font-extrabold uppercase text-ui-accent" aria-hidden="true">
+                <span v-if="action.avatarText">{{ action.avatarText }}</span>
+                <AppIcon v-else :name="action.icon" :size="20" />
               </span>
               <span class="min-w-0 flex-1">
-                <span class="flex items-center gap-2 text-sm font-black text-brown">
+                <span class="flex items-center gap-2 text-sm font-bold text-ui-text">
                   {{ action.label }}
-                  <span v-if="action.badge" class="rounded-full bg-honey px-2 py-0.5 text-[10px] font-black text-brown">
+                  <span v-if="action.badge" class="rounded-full bg-ui-accent/[0.14] px-2 py-0.5 text-[10px] font-semibold text-ui-accent">
                     {{ action.badge }}
                   </span>
                 </span>
-                <span class="mt-1 block text-xs font-bold leading-relaxed text-brown-soft">
+                <span class="mt-1 block text-xs font-medium leading-relaxed text-ui-muted">
                   {{ action.description }}
                 </span>
               </span>
-              <span class="text-xl font-black text-brown-soft transition group-hover:translate-x-0.5 group-hover:text-brown" aria-hidden="true">›</span>
+              <AppIcon name="chevron-right" :size="18" class="text-ui-muted transition group-hover:translate-x-0.5 group-hover:text-ui-text" />
             </button>
           </div>
         </aside>
@@ -79,6 +80,7 @@
 
 <script setup>
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
+import AppIcon from '@/components/common/AppIcon.vue'
 import { useAccountStore } from '@/stores/accountStore'
 
 const props = defineProps({
@@ -97,7 +99,8 @@ const accountAction = computed(() => {
   if (accountStore.isAuthed) {
     return {
       id: 'account',
-      icon: (accountStore.displayName || '?').slice(0, 1).toUpperCase(),
+      icon: 'user',
+      avatarText: (accountStore.displayName || '?').slice(0, 1).toUpperCase(),
       label: accountStore.displayName,
       description: '已登录 · 观看记录与播放进度同步到云端',
       badge: accountStore.isAdmin ? '管理员' : '已登录',
@@ -105,7 +108,8 @@ const accountAction = computed(() => {
   }
   return {
     id: 'account',
-    icon: '👤',
+    icon: 'user',
+    avatarText: '',
     label: '登录',
     // 不可用时也保留入口，点开能看到具体原因
     description: !accountStore.backendChecked
@@ -121,21 +125,21 @@ const actions = computed(() => [
   ...(accountAction.value ? [accountAction.value] : []),
   {
     id: 'history',
-    icon: '🕘',
+    icon: 'history',
     label: '观看历史',
     description: '继续上次播放的影片和剧集',
     badge: props.historyCount ? String(props.historyCount) : '',
   },
   {
     id: 'join-room',
-    icon: '🔗',
+    icon: 'link',
     label: '加入房间',
     description: '输入房间链接或令牌，加入一起观看',
     badge: '',
   },
   {
     id: 'settings',
-    icon: '⚙️',
+    icon: 'settings',
     label: '设置',
     description: '管理数据源、自定义 API 和弹幕 Host',
   },

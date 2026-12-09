@@ -1,7 +1,7 @@
 <template>
   <BearModal :open="open" :title="title" @close="$emit('close')">
     <div class="space-y-4">
-      <p class="text-sm leading-6 text-brown-soft">
+      <p class="text-sm leading-6 text-ui-muted">
         BearTV 会在本地保存搜索历史、观看历史、播放进度、弹幕 Host、源设置等数据，全部仅在当前浏览器保存。
       </p>
       <div class="flex justify-end">

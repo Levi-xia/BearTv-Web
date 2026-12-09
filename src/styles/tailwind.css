@@ -1,0 +1,427 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color: #8b5a2b;
+    background: #fff6e6;
+    font-family: "Comic Sans MS", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    touch-action: manipulation;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    /* 关闭双击缩放，同时保留单指滚动与双指手势 */
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  .bear-panel {
+    @apply rounded-honey border-4 border-white/70 bg-milk/90 shadow-honey backdrop-blur-md;
+  }
+
+  .bear-scrollbar {
+    scrollbar-color: #ffb347 #fff6e6;
+    scrollbar-width: thin;
+  }
+
+  .bear-scrollbar::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  .bear-scrollbar::-webkit-scrollbar-track {
+    background: #fff6e6;
+    border-radius: 999px;
+  }
+
+  .bear-scrollbar::-webkit-scrollbar-thumb {
+    background: #ffb347;
+    border: 2px solid #fff6e6;
+    border-radius: 999px;
+  }
+
+  .player-page {
+    background: #120d09;
+    color: #fff6e6;
+  }
+}
+
+/*
+ * 以下是第三方组件（ArtPlayer / 弹幕插件）与全局状态类的覆盖样式，特意放在
+ * @layer 之外：Tailwind 只会保留 @layer 内「在源码里出现过类名」的规则，
+ * 而 .art-progress 这类第三方类名不会出现在项目源码中，放在 layer 里会被裁掉。
+ */
+.player-page .art-video-player {
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/*
+ * 移动端拖动进度条：ArtPlayer 的 touchmove 处理器不调用 preventDefault，
+ * 而播放器根节点自带 touch-action: manipulation，浏览器会把横向拖动判成
+ * 滚动手势并发出 touchcancel，拖动就断了。注意不能把 none 加在播放器根
+ * 节点上——touch-action 会沿祖先链取交集，那样弹幕设置面板、清晰度菜单
+ * 也会失去手指滚动。只关进度条本身即可。
+ */
+.art-progress {
+  touch-action: none;
+}
+
+/*
+ * 播放器锁屏（逻辑见 composables/usePlayerLock.js）。
+ * 锁定时直接复用 ArtPlayer 自带的 .art-lock 样式：控制条整体滑出可视区，
+ * 只留下贴底、无拖动手柄的只读进度条。这里补三件事：
+ * 1. 透明遮罩：锁定时接管所有指针事件（ArtPlayer 的进度条点击/拖动不判断
+ *    isLock，必须靠这层挡住）；
+ * 2. 未点按时连进度条一起隐藏（.art-lock 默认让进度条常显）；
+ * 3. 锁按钮：左侧垂直居中，未锁定时跟随控制条显隐，锁定时跟随点按显隐。
+ */
+.art-video-player .beartv-lock-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 105; /* 高于控制条(60)/设置面板(90)/提示信息(100)，又低于 tooltip 气泡 */
+  pointer-events: none;
+}
+
+.art-video-player.art-lock .beartv-lock-layer {
+  pointer-events: auto;
+}
+
+/* 锁定时未点按屏幕：进度条也一起隐藏，只留纯视频画面 */
+.art-video-player.art-lock:not(.beartv-lock-ui-visible) .art-bottom {
+  opacity: 0 !important;
+}
+
+.beartv-lock-toggle {
+  position: absolute;
+  top: 50%;
+  left: var(--art-padding);
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--art-lock-size);
+  height: var(--art-lock-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--art-tip-background);
+  color: var(--art-font-color);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--art-transition-duration) ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.beartv-lock-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* 未锁定：跟随控制条出现（控制条显隐由 usePlayerLock 监听 control 事件同步） */
+.art-video-player.beartv-controls-visible:not(.art-lock) .beartv-lock-toggle,
+/* 锁定后：点按播放器空白处出现 */
+.art-video-player.art-lock.beartv-lock-ui-visible .beartv-lock-toggle {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 房间状态条显隐：必须写在全局样式。
+   放在组件 scoped style 里用 :global(...) 包会被 Vue 编译掉 `.room-status-overlay`
+   这部分，变成只给播放器根节点加 opacity:1，状态条自己仍是 opacity:0，永远不显示。
+   显隐类名由 usePlayerLock 驱动，与锁按钮/进度条同源。 */
+.art-video-player.art-fullscreen-web.beartv-controls-visible:not(.art-lock) .room-status-overlay,
+.art-video-player.art-fullscreen-web.art-lock.beartv-lock-ui-visible .room-status-overlay {
+  opacity: 1;
+}
+
+/* 房间聊天：入口在网页全屏右下角，气泡从底部往上堆。
+   必须写在全局样式：放组件 scoped style 里用 :global() 会被 Vue 编译掉目标选择器。
+   两套显隐彼此独立（这是关键）：
+   - 气泡层：只要网页全屏就显示，与控制栏无关 → 新消息任何时候都能弹出来；
+   - 入口/输入框：跟状态条同源（控制栏可见、未锁屏）才显示，避免挡住清屏画面。 */
+.art-video-player .room-chat-root {
+  position: absolute;
+  /* 左右都钉住，让 root 宽度 = 播放器宽度 - 两侧 padding，不再靠内容收缩。
+     关键：气泡层 max-width 里的 80% 是相对 root 宽的。若只设 right、让 root
+     shrink-to-fit，手机网页全屏旋转后 $player 布局宽虽是 viewHeight（如 844px），
+     root 却被内容压到 ~300px，80% 只剩 ~240px，气泡几个字就折行。撑满后 80%
+     基准接近播放器全宽，min(360px, 80%) 里的 360px 才能真正生效。
+     align-items: flex-end 保证内容仍贴右下角，位置不变。 */
+  left: calc(24px + env(safe-area-inset-left, 0px));
+  right: calc(24px + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--art-bottom-height, 46px) + env(safe-area-inset-bottom, 0px) + 8px);
+  z-index: 106;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+/* ── 气泡层：只跟网页全屏走，不受控制栏显隐影响 ──
+   root 整体不再做显隐切换，交给气泡层和入口各自控制。 */
+.art-video-player .room-chat-bubbles {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  visibility: hidden;
+  /* 气泡层最大宽度：短消息按内容收缩，长消息到这个宽度再折行 */
+  max-width: min(360px, 80%);
+}
+.art-video-player.art-fullscreen-web .room-chat-bubbles {
+  visibility: visible;
+}
+
+/* ── 入口与输入框：控制栏可见且未锁屏才出现 ──
+   隐藏时用 visibility 一起关掉：否则父层 pointer-events:none 会被子元素的 auto
+   覆盖，透明的按钮仍能被点到、还能 Tab 聚焦。 */
+.art-video-player .room-chat-toggle,
+.art-video-player .room-chat-composer {
+  visibility: hidden;
+  pointer-events: none;
+}
+.art-video-player.art-fullscreen-web.beartv-controls-visible:not(.art-lock) .room-chat-toggle,
+.art-video-player.art-fullscreen-web.beartv-controls-visible:not(.art-lock) .room-chat-composer {
+  visibility: visible;
+  pointer-events: auto;
+}
+.art-video-player .room-chat-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 50%;
+  background: rgb(18 13 9 / 0.66);
+  color: rgb(255 255 255 / 0.9);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-tap-highlight-color: transparent;
+}
+/* 入口比气泡再往下挪一点，方便拇指够到（画面坐标的 +Y 即横握时的下方） */
+.art-video-player .room-chat-toggle {
+  transform: translateY(10px);
+}
+.art-video-player .room-chat-toggle.is-open {
+  background: rgb(196 125 44 / 0.85);
+}
+.art-video-player .room-chat-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #c47d2c;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+.art-video-player .room-chat-bubble {
+  max-width: 100%;
+  padding: 6px 9px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 12px;
+  background: rgb(18 13 9 / 0.66);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.2);
+  backdrop-filter: blur(6px);
+  color: rgb(255 255 255 / 0.92);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  /* 超过最大宽度再折行；anywhere 保证超长英文/链接也能断行 */
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  pointer-events: none;
+  /* 入场动画只做位移，不碰 opacity —— opacity 完全交给 transition + data-expired。
+     若入场动画带 opacity 且用 fill-mode:both，动画未运行/被浏览器暂停时
+     会把 opacity 卡在 0，气泡将永远看不到。 */
+  animation: room-chat-in 0.18s ease both;
+  transition: opacity 0.6s ease;
+}
+/* 清屏：超过 TTL 的气泡淡出消失，不占用画面 */
+.art-video-player .room-chat-bubble[data-expired='true'] {
+  opacity: 0;
+}
+/* 控制栏出现：最近 5 条常驻显示，忽略过期标记；新消息仍走弹入动画 */
+.art-video-player.art-fullscreen-web.beartv-controls-visible:not(.art-lock) .room-chat-bubble[data-expired='true'] {
+  opacity: 1;
+}
+.art-video-player .room-chat-bubble.is-own {
+  border-radius: 12px 12px 3px 12px;
+  background: rgb(196 125 44 / 0.72);
+}
+.art-video-player .room-chat-bubble.is-system {
+  align-self: center;
+  border: 0;
+  background: rgb(18 13 9 / 0.45);
+  color: rgb(255 255 255 / 0.7);
+  font-size: 10px;
+}
+/* 发送人名字作为行内前缀「name：正文」：不独占一行、不额外占高度，
+   短消息整条单行显示，超过最大宽度才和正文一起折行。 */
+.art-video-player .room-chat-name {
+  color: #f1b24a;
+  font-size: 11px;
+}
+/* 系统消息前缀「系统：」弱化显示，与正文区分 */
+.art-video-player .room-chat-sys-prefix {
+  color: rgb(255 255 255 / 0.5);
+  font-size: 11px;
+}
+@keyframes room-chat-in {
+  from { transform: translateY(6px); }
+  to { transform: translateY(0); }
+}
+.art-video-player .room-chat-composer {
+  width: min(280px, 74vw);
+  padding: 8px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 12px;
+  background: rgb(18 13 9 / 0.88);
+  backdrop-filter: blur(8px);
+}
+.art-video-player .room-chat-input-row {
+  display: flex;
+  gap: 6px;
+}
+.art-video-player .room-chat-input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+  font-size: 12px;
+  outline: none;
+}
+.art-video-player .room-chat-input::placeholder { color: rgb(255 255 255 / 0.45); }
+.art-video-player .room-chat-input:focus { border-color: #c47d2c; }
+.art-video-player .room-chat-send {
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #c47d2c;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.art-video-player .room-chat-send:disabled { opacity: 0.45; cursor: default; }
+.art-video-player .room-chat-emojis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 7px;
+}
+.art-video-player .room-chat-emoji {
+  flex: 1 0 auto;
+  min-width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.07);
+  font-size: 14px;
+  line-height: 26px;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 图标展示「当前锁定状态」：未锁定显示开锁图标，锁定后显示闭合的锁 */
+.beartv-lock-toggle .art-icon-lock {
+  display: none;
+}
+
+.art-video-player.art-lock .beartv-lock-toggle .art-icon-unlock {
+  display: none;
+}
+
+.art-video-player.art-lock .beartv-lock-toggle .art-icon-lock {
+  display: flex;
+}
+
+/*
+ * 网页全屏期间的滚动锁：body 的 position/top 由 services/pageScrollLock.js 设置，
+ * 这里负责关掉 iOS 顶部回弹和安卓下拉刷新，避免拖进度条时把页面一起拽动。
+ */
+html.beartv-page-locked,
+html.beartv-page-locked body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html.beartv-fullscreen-cover,
+html.beartv-fullscreen-cover body,
+html.beartv-fullscreen-cover #app,
+html.beartv-fullscreen-cover #app > * {
+  background: #000;
+}
+
+/*
+ * 弹幕插件的设置面板（字号/速度等）靠 .apd-config:hover 展开，面板本身
+ * pointer-events: none，展开态全靠这层 hover 撑住；手机触屏没有真正的
+ * hover，是点击后浏览器给出的“伪 hover”态。改成 position: fixed 会让
+ * 面板脱离 .apd-config 的定位上下文，触点不再落在触发元素范围内，伪
+ * hover 立刻失效——表现为点击后面板一闪即关，等于"没反应"。
+ * 所以这里保留原有 absolute 定位（不破坏 hover 触发链路）。
+ *
+ * 面板默认 left: 0（从图标左边缘向右展开，宽度 320px）。设置图标本身
+ * 在控制条最右侧，紧贴屏幕右边缘，面板向右展开的 320px 里大部分会
+ * 超出屏幕右侧——表现为“面板展开后伸向右上角”被裁切/挡住。
+ * 改成 right: 0（从图标右边缘向左展开）后，面板整体落在图标左侧，
+ * 不再超出屏幕右边，同时收窄宽度防止超出左侧视口。
+ *
+ * 插件的原始 CSS 不是随 tailwind.css 一起打包的，而是插件运行时用
+ * document.createElement('style') 动态插入到 <head> 里的，插入时机
+ * 晚于本文件——两条规则选择器特异性相同时，后插入的原始样式会覆盖
+ * 这里的覆盖，导致改了却看起来没生效。加 !important 确保生效。
+ */
+.art-fullscreen-web .artplayer-plugin-danmuku .apd-config-panel,
+.art-fullscreen-web .artplayer-plugin-danmuku .apd-style-panel {
+  left: auto !important;
+  right: 0 !important;
+  width: min(320px, calc(100vw - env(safe-area-inset-right) - env(safe-area-inset-left) - 24px)) !important;
+  max-height: calc(100vh - 24px) !important;
+  overflow-y: auto !important;
+}
+

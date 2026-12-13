@@ -25,7 +25,7 @@ afterEach(() => {
 const success = data => Response.json({ success: true, data })
 
 test('cross-origin requests use configured backend and Bearer, omit cookies', async () => {
-  saveCloudSession({ token: 'a'.repeat(43), expiresAt: Date.now() + 604800000, sessionId: 's1', user: { id: 'u1' } })
+  saveCloudSession({ token: 'a'.repeat(43), expiresAt: Date.now() + 15 * 86400000, sessionId: 's1', user: { id: 'u1' } })
   let sent
   globalThis.fetch = async (url, options) => { sent = { url, options }; return success({ user: { id: 'u1' } }) }
   await request('/auth/me')

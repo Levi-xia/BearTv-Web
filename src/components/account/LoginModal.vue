@@ -19,7 +19,7 @@
       </div>
     </div>
     <form v-else class="space-y-4" @submit.prevent="submit">
-      <p class="text-sm leading-6 text-ui-muted">登录后使用独立的云端观看记录，可在其他设备续播。默认保持登录 7 天，到期后需重新登录。</p>
+      <p class="text-sm leading-6 text-ui-muted">登录后使用独立的云端观看记录，可在其他设备续播。默认保持登录 15 天，到期后需重新登录。</p>
 
       <label class="block text-sm font-semibold text-ui-text">
         用户名

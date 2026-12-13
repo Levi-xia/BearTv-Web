@@ -76,7 +76,7 @@ test('login keeps guest browser data separate; logout restores the exact guest r
   const defaultFetch = globalThis.fetch
   const cloud = [{ sourceId: 'ffzy', id: '42', title: '云端记录', updatedAt: Date.now() }]
   globalThis.fetch = async (url, options) => url.endsWith('/auth/login')
-    ? Response.json({ success: true, data: { token: 'a'.repeat(43), expiresAt: Date.now() + 604800000, sessionId: 's1', user: { id: 'user1', username: 'user1', role: 'user' }, state: { history: cloud, progress: {} } } })
+    ? Response.json({ success: true, data: { token: 'a'.repeat(43), expiresAt: Date.now() + 15 * 86400000, sessionId: 's1', user: { id: 'user1', username: 'user1', role: 'user' }, state: { history: cloud, progress: {} } } })
     : defaultFetch(url, options)
   const account = m.useAccountStore()
   assert.equal(await account.login('user1', 'test-password'), true)
@@ -93,7 +93,7 @@ test('login keeps guest browser data separate; logout restores the exact guest r
 
 test('a fresh app instance restores the persisted session without mixing guest records', async t => {
   const { m, video, values } = await fixture(t)
-  values.set('beartv.cloudSession.v1', JSON.stringify({ backend: 'https://api.example', token: 'a'.repeat(43), expiresAt: Date.now() + 604800000, sessionId: 's1', userId: 'user1' }))
+  values.set('beartv.cloudSession.v1', JSON.stringify({ backend: 'https://api.example', token: 'a'.repeat(43), expiresAt: Date.now() + 15 * 86400000, sessionId: 's1', userId: 'user1' }))
   values.set(m.STORAGE_KEYS.lastAccountId, 'user1')
   const defaultFetch = globalThis.fetch
   globalThis.fetch = async (url, options) => url.endsWith('/auth/me')

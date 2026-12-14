@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "description": "熊熊TV · Vue3 + Vite + Tailwind 重构版播放器",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "AGPL-3.0-only",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Levi-xia/BearTv-Web.git"
